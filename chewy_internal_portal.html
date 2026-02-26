@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Chewy Internal Portal | Supply Chain Assistant</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f4f6f9;
+      color: #1a1a2e;
+    }
+
+    /* ── TOP NAV ── */
+    nav {
+      background-color: #003087;
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-logo .paw {
+      font-size: 28px;
+    }
+
+    .nav-logo span {
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-logo .badge {
+      background-color: #f7a800;
+      color: #003087;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #ccd6f6;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: #f7a800; }
+
+    .nav-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #ccd6f6;
+      font-size: 14px;
+    }
+
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: #f7a800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #003087;
+      font-size: 14px;
+    }
+
+    /* ── HERO BANNER ── */
+    .hero {
+      background: linear-gradient(135deg, #003087 0%, #0055b3 60%, #0077cc 100%);
+      padding: 48px 40px 40px;
+      color: white;
+    }
+
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: 30px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 span { color: #f7a800; }
+
+    .hero p {
+      font-size: 15px;
+      color: #b8d4f0;
+      max-width: 600px;
+      line-height: 1.6;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 28px;
+    }
+
+    .stat {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 10px;
+      padding: 14px 22px;
+      text-align: center;
+      min-width: 110px;
+    }
+
+    .stat .number {
+      font-size: 22px;
+      font-weight: 700;
+      color: #f7a800;
+    }
+
+    .stat .label {
+      font-size: 11px;
+      color: #b8d4f0;
+      margin-top: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    /* ── MAIN LAYOUT ── */
+    .main {
+      max-width: 1100px;
+      margin: 36px auto;
+      padding: 0 40px;
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* ── CHATBOT CARD ── */
+    .chat-card {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      overflow: hidden;
+    }
+
+    .chat-header {
+      background: #003087;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .chat-header .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 6px #22c55e;
+    }
+
+    .chat-header h2 {
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .chat-header .status {
+      margin-left: auto;
+      font-size: 12px;
+      color: #22c55e;
+      font-weight: 500;
+    }
+
+    .chat-card iframe {
+      width: 100%;
+      height: 620px;
+      border: none;
+      display: block;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar { display: flex; flex-direction: column; gap: 20px; }
+
+    .card {
+      background: white;
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+
+    .card h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #003087;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      border-bottom: 2px solid #f0f4ff;
+      padding-bottom: 10px;
+    }
+
+    /* Capabilities list */
+    .capability {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid #f4f6f9;
+    }
+
+    .capability:last-child { border-bottom: none; }
+
+    .cap-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .cap-icon.blue { background: #e8f0fe; }
+    .cap-icon.green { background: #e6f9f0; }
+    .cap-icon.orange { background: #fff3e0; }
+    .cap-icon.red { background: #fde8e8; }
+
+    .cap-text .title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #1a1a2e;
+    }
+
+    .cap-text .desc {
+      font-size: 12px;
+      color: #6b7280;
+      margin-top: 2px;
+      line-height: 1.4;
+    }
+
+    /* Sample prompts */
+    .prompt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: #f4f6f9;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 12px;
+      color: #374151;
+      cursor: pointer;
+      margin-bottom: 8px;
+      transition: all 0.2s;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.4;
+    }
+
+    .prompt-btn:hover {
+      background: #e8f0fe;
+      border-color: #003087;
+      color: #003087;
+    }
+
+    .prompt-btn:last-child { margin-bottom: 0; }
+
+    /* Alert banner */
+    .alert {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .alert.critical {
+      background: #fde8e8;
+      border-left: 3px solid #ef4444;
+      color: #7f1d1d;
+    }
+
+    .alert.warning {
+      background: #fff3e0;
+      border-left: 3px solid #f7a800;
+      color: #7c4a00;
+    }
+
+    .alert-icon { font-size: 14px; margin-top: 1px; }
+    .alert strong { display: block; font-weight: 600; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #1a1a2e;
+      color: #6b7280;
+      text-align: center;
+      padding: 20px;
+      font-size: 12px;
+      margin-top: 20px;
+    }
+
+    footer span { color: #f7a800; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <span class="paw">🐾</span>
+    <span>Chewy</span>
+    <span class="badge">Internal</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#">Dashboard</a></li>
+    <li><a href="#">Supply Chain</a></li>
+    <li><a href="#">Inventory</a></li>
+    <li><a href="#">Vendors</a></li>
+    <li><a href="#">Fulfillment</a></li>
+  </ul>
+  <div class="nav-user">
+    <div class="avatar">SC</div>
+    <span>Supply Chain Team</span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <h1>Supply Chain <span>AI Assistant</span></h1>
+    <p>Your intelligent operations co-pilot. Ask questions about inventory levels, vendor details, fulfillment routing, and disruption response — powered by Chewy's live supply chain data.</p>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="number">12</div>
+        <div class="label">Active SKUs</div>
+      </div>
+      <div class="stat">
+        <div class="number">12</div>
+        <div class="label">Vendors</div>
+      </div>
+      <div class="stat">
+        <div class="number">8</div>
+        <div class="label">Fulfillment Centers</div>
+      </div>
+      <div class="stat">
+        <div class="number">3</div>
+        <div class="label">Critical Alerts</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- CHATBOT -->
+  <div class="chat-card">
+    <div class="chat-header">
+      <div class="dot"></div>
+      <h2>🐾 Chewy Supply Chain Assistant</h2>
+      <span class="status">● Online</span>
+    </div>
+    <iframe
+      src="https://udify.app/chatbot/Uihccb3rg7UmlEX5"
+      allow="microphone">
+    </iframe>
+  </div>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+
+    <!-- Live Alerts -->
+    <div class="card">
+      <h3>⚠️ Live Alerts</h3>
+      <div class="alert critical">
+        <span class="alert-icon">🔴</span>
+        <div>
+          <strong>CRITICAL — SKU-1003</strong>
+          Zuke's Dog Treats — 3 days of supply remaining. Immediate reorder required.
+        </div>
+      </div>
+      <div class="alert critical">
+        <span class="alert-icon">🔴</span>
+        <div>
+          <strong>CRITICAL — SKU-1009</strong>
+          Fancy Feast Wet Cat Food — 4 days of supply remaining.
+        </div>
+      </div>
+      <div class="alert warning">
+        <span class="alert-icon">🟡</span>
+        <div>
+          <strong>REORDER — SKU-1006</strong>
+          FurHaven Dog Bed XL — Stock below reorder point.
+        </div>
+      </div>
+    </div>
+
+    <!-- Capabilities -->
+    <div class="card">
+      <h3>🤖 What I Can Help With</h3>
+      <div class="capability">
+        <div class="cap-icon blue">📦</div>
+        <div class="cap-text">
+          <div class="title">Inventory Status</div>
+          <div class="desc">Check stock levels, reorder status, and days of supply by SKU</div>
+        </div>
+      </div>
+      <div class="capability">
+        <div class="cap-icon green">🏭</div>
+        <div class="cap-text">
+          <div class="title">Vendor Lookup</div>
+          <div class="desc">Lead times, reliability scores, contacts, and backup vendors</div>
+        </div>
+      </div>
+      <div class="capability">
+        <div class="cap-icon orange">🚚</div>
+        <div class="cap-text">
+          <div class="title">FC Routing</div>
+          <div class="desc">Find the right fulfillment center for any region or order type</div>
+        </div>
+      </div>
+      <div class="capability">
+        <div class="cap-icon red">🚨</div>
+        <div class="cap-text">
+          <div class="title">Disruption Response</div>
+          <div class="desc">Step-by-step playbooks for delays, recalls, and emergencies</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sample Prompts -->
+    <div class="card">
+      <h3>💬 Try Asking</h3>
+      <button class="prompt-btn">"Which SKUs are in critical status right now?"</button>
+      <button class="prompt-btn">"Who is the backup vendor for ToyBox Creations?"</button>
+      <button class="prompt-btn">"Which FC should handle a West Coast order?"</button>
+      <button class="prompt-btn">"A vendor is delayed 10 days — what do I do?"</button>
+      <button class="prompt-btn">"How many days of supply does SKU-1006 have?"</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>Chewy Internal Portal &nbsp;|&nbsp; Supply Chain Operations &nbsp;|&nbsp; Powered by <span>AI</span> &nbsp;|&nbsp; For internal use only</p>
+</footer>
+
+</body>
+</html>
